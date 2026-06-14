@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Monitoring Report</title>
+  <style>body { font-family: Arial, sans-serif; }</style>
+</head>
+<body>
+  <h1>Monitoring Report - {{ environment }}</h1>
+  <h2>Health Alerts</h2>
+  {% if health_alerts %}
+    <ul>
+      {% for alert in health_alerts %}
+        <li><strong>{{ alert.type }}:</strong> {{ alert.count }} - {{ alert.details }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No critical alerts detected in the last 24 hours.</p>
+  {% endif %}
+  <h2>Raw Data</h2>
+  <pre>{{ raw_data | safe }}</pre>
+</body>
+</html>
